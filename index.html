@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Single Store</title>
+  </head>
+  <body>
+    <h1 class="title" id="title">Single Store</h1>
+    <div class="auth">
+      <div class="register form">
+        <h3>Sign Up Here</h3>
+        <label for="name">
+          Name: <input type="text" id="name" placeholder="Enter your name" />
+        </label>
+        <label for="email">
+          Email:
+          <input type="email" id="email" placeholder="Enter your email" />
+        </label>
+        <label for="password">
+          Password:
+          <input type="password" id="password" placeholder="Input Password" />
+        </label>
+        <label for="role">
+          Role:
+          <input type="text" id="role" placeholder="Enter your role" />
+        </label>
+        <button type="button" class="button register-btn" onclick="signup()">
+          Sign Up
+        </button>
+      </div>
+      <!-- login -->
+      <div class="login form">
+        <h3>Login Here</h3>
+        <label for="email">
+          Email:
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter Username or Email"
+          />
+        </label>
+        <label for="password">
+          Password:
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter Password"
+          />
+        </label>
+        <button type="button" class="button login-btn" onclick="login()">
+          Login
+        </button>
+      </div>
+      <h3 class="feedback authFeedback"></h3>
+    </div>
+
+    <!-- product form and order form -->
+    <div class="product">
+      <div class="post-product form">
+        <h3>Add product (admin)</h3>
+        <label for="name">
+          Name:
+          <input type="text" id="productName" />
+        </label>
+        <label for="price">
+          Price:
+          <p>₦ <input type="number" id="productPrice" /></p>
+        </label>
+        <label for="stock">
+          Stock:
+          <input type="number" id="productStock" />
+        </label>
+        <label for="description">
+          Description:
+          <textarea
+            id="productDescription"
+            placeholder="Enter product description"
+          ></textarea>
+        </label>
+        <button
+          type="button"
+          class="button add-product-btn"
+          onclick="addProduct()"
+        >
+          Add Product
+        </button>
+      </div>
+      <div class="order form">
+        <h3>Order Product</h3>
+        <label for="product_id"
+          >Product ID:
+          <input type="number" id="product_id" />
+        </label>
+        <label for="Quantity">
+          Quantity:
+          <input type="number" id="Quantity" />
+        </label>
+        <button type="button" class="button">Place Order</button>
+      </div>
+      <h3 class="feedback productFeedback">feedback</h3>
+    </div>
+    <script type="module" src="./dist/app.js"></script>
+  </body>
+</html>

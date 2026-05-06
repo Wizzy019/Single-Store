@@ -1,0 +1,91 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background-color: #d01010;
+  color: #f1f1f1;
+}
+.title {
+  font:
+    bold 40px Arial,
+    sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+.auth,
+.product {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-content: center;
+  gap: 10px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 15px;
+}
+.form h3 {
+  margin: 10px auto;
+  text-decoration: underline;
+  font-size: 2em;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0;
+}
+.form input {
+  margin: 10px 0;
+  padding: 20px 10px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  min-width: 250px;
+  font-size: 1em;
+}
+.form textarea {
+  margin: 10px 0;
+  padding: 20px 10px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 5px;
+  min-width: 250px;
+  font-size: 1em;
+}
+.feedback {
+  display: flex;
+  color: #fff;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 15px;
+}
+.success {
+  color: #16ff1e;
+}
+.error {
+  color: #ff1100;
+}
+
+.button {
+  padding: 15px 30px;
+  background-color: #fff;
+  color: #d01010;
+  border: none;
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+}
+.button:hover {
+  background-color: #d01010;
+  color: #fff;
+  border: 2px solid #fff;
+  transition: 2s;
+}
