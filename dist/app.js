@@ -113,53 +113,71 @@ const login = async () => {
 window.login = login;
 // FUNCTION postProduct
 const addProduct = async () => {
-    console.log("product form");
     // 2. Get input values:
-    const name = document.getElementById("productName");
-    const price = document.getElementById("productPrice");
-    const stock = document.getElementById("productStock");
-    const description = document.getElementById("productDescrription");
+    const name = document.getElementById("productName").value.trim();
+    const price = Number(document.getElementById("productPrice").value);
+    const stock = Number(document.getElementById("productStock").value);
+    const description = document.getElementById("productDescription").value.trim();
     // 3. Get UI elements:
     const btn = document.querySelector(".add-product-btn");
     const feedback = document.querySelector(".productFeedback");
     // 4. Validate inputs:
-    if (!name || !price || !stock || !description) {
+    if (!name || description === "") {
         feedback.textContent = "Fill all fields";
         return;
     }
-    //    IF price OR stock is not a valid number
-    //       SHOW "Invalid number input"
-    //       STOP function
+    if (isNaN(price) || isNaN(stock)) {
+        feedback.textContent = "Price and stock must be valid numbers";
+        return;
+    }
     // 5. Set loading state:
-    //    - disable button
-    //    - change button text to "Adding product..."
-    //    - remove previous success/error styles
-    //    - show "Submitting product..."
-    // 6. Send request:
-    //    - make POST request to "/products"
-    //    - set header: Content-Type = application/json
-    //    - send body:
-    //        {
-    //          name: name,
-    //          price: price,
-    //          stock: stock,
-    //          description: description
-    //        }
-    // 7. Wait for response
-    // 8. Try to parse response data
-    // 9. IF response is successful:
-    //       - show "Product added successfully"
-    //       - add success style
-    //       - clear all input fields
-    //    ELSE:
-    //       - show error message from backend OR "Failed to add product"
-    //       - add error style
-    // 10. IF network error occurs:
-    //       - show "Network error. Try again."
-    // 11. Finally:
-    //       - enable button
-    //       - reset button text to "Add Product"
-    // END FUNCTION
+    try {
+        btn.disabled = true;
+        btn.textContent = "Adding Product...";
+        feedback.classList.remove("success", "error");
+        feedback.textContent = "Submitting product...";
+        // 6. Send request:
+        const res = await fetch("https://single-store-api.onrender.com/products", {
+            method: "POST",
+            headers: {
+                "content-Type": "application/json",
+            },
+            body: JSON.stringify({ name, price, stock, description }),
+        });
+        let data = [];
+        // 8. Try to parse response data
+        try {
+            data = await res.json();
+        }
+        catch (_a) {
+            data = [];
+        }
+        if (res.ok) {
+            feedback.textContent = "Product Added Successfully";
+            feedback.classList.remove("success", "error");
+            feedback.classList.add("success");
+            document.getElementById("productName").value = "";
+            document.getElementById("productPrice").value = "";
+            document.getElementById("productStock").value = "";
+            document.getElementById("productDescription").value = "";
+        }
+        else {
+            feedback.textContent =
+                data.message || data.details || "Failed to add Product";
+            feedback.classList.remove("success", "error");
+            feedback.classList.add("error");
+        }
+    }
+    catch (error) {
+        console.error("error adding product", error);
+        feedback.textContent = "Network error. Try again ...";
+        feedback.classList.remove("success", "error");
+        feedback.classList.add("error");
+    }
+    finally {
+        btn.disabled = false;
+        btn.textContent = "Add Product";
+    }
 };
 window.addProduct = addProduct;
 export {};
