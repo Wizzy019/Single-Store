@@ -95,9 +95,19 @@
         </label>
         <label for="Quantity">
           Quantity:
-          <input type="number" id="Quantity" />
+          <input type="number" id="quantity" />
         </label>
-        <button type="button" class="button">Place Order</button>
+        <label for="Order-price">
+          Price:
+          <input type="number" id="orderPrice" />
+        </label>
+        <button
+          type="button"
+          class="button place-order-btn"
+          onclick="placeOrder()"
+        >
+          Place Order
+        </button>
       </div>
       <h3 class="feedback productFeedback"></h3>
     </div>

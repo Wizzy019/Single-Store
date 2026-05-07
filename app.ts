@@ -97,6 +97,7 @@ const login = async () => {
 
     try {
       data = await res.json();
+      localStorage.setItem("token", data.access_token);
     } catch {
       data = {};
     }
@@ -149,6 +150,11 @@ const addProduct = async () => {
   const btn = document.querySelector(".add-product-btn") as HTMLButtonElement;
   const feedback = document.querySelector(".productFeedback") as HTMLElement;
 
+  const token = localStorage.getItem("token");
+  if (!token) {
+    feedback.textContent = "Please login first";
+  }
+
   // 4. Validate inputs:
   if (!name || description === "") {
     feedback.textContent = "Fill all fields";
@@ -172,6 +178,7 @@ const addProduct = async () => {
       method: "POST",
       headers: {
         "content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({ name, price, stock, description }),
     });
@@ -213,3 +220,97 @@ const addProduct = async () => {
   }
 };
 (window as any).addProduct = addProduct;
+
+// ORDEER FUNNCTION
+
+const placeOrder = async () => {
+  // 2. Get Inputs from User
+  const productIdBValue = (
+    document.getElementById("product_id") as HTMLInputElement
+  ).value.trim();
+  const quantityValue = (
+    document.getElementById("quantity") as HTMLInputElement
+  ).value.trim();
+  const priceValue = (
+    document.getElementById("orderPrice") as HTMLInputElement
+  ).value.trim();
+
+  // 3 Get UI Elements
+  const btn = document.querySelector(".place-order-btn") as HTMLButtonElement;
+  const feedback = document.querySelector(".productFeedback") as HTMLElement;
+
+  const token = localStorage.getItem("token");
+
+  if (!productIdBValue || !quantityValue || !priceValue) {
+    feedback.textContent = "Fill all fields";
+    return;
+  }
+
+  const productId = Number(productIdBValue);
+  const quantity = Number(quantityValue);
+  const price = Number(priceValue);
+
+  if (isNaN(productId) || isNaN(quantity) || isNaN(price)) {
+    feedback.textContent =
+      "productId, quantity and price must be valid numbers";
+    return;
+  }
+
+  // 5 Set Loading State
+  btn.disabled = true;
+  btn.textContent = "Placing Order";
+  feedback.classList.remove("success", "error");
+  feedback.textContent = "Submitting Order";
+
+  // 6 Send request:
+  try {
+    const res = await fetch("https://single-store-api.onrender.com/orders", {
+      method: "POST",
+      headers: {
+        "content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        items: [
+          {
+            product_id: productId,
+            quantity: quantity,
+            price: price,
+          },
+        ],
+      }),
+    });
+
+    // 7 Wait for response
+    let data: any = [];
+
+    // 8. Try to parse response data
+    try {
+      data = await res.json();
+    } catch {
+      data = [];
+    }
+
+    if (res.ok) {
+      feedback.textContent = "Order Placed Successfully";
+      feedback.classList.add("success");
+
+      (document.getElementById("product_id") as HTMLInputElement).value = "";
+      (document.getElementById("quantity") as HTMLInputElement).value = "";
+      console.log(res);
+    } else {
+      feedback.textContent =
+        data.message || data.details || "Failed to place order";
+      feedback.classList.add("error");
+    }
+  } catch (error) {
+    console.error("error placing order", error);
+    feedback.textContent = "Network error. Try again...";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Place Order";
+  }
+  // END FUNCTION
+};
+
+(window as any).placeOrder = placeOrder;
